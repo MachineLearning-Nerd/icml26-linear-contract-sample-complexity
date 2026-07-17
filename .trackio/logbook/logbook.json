@@ -2,7 +2,7 @@
   "schema_version": 1,
   "title": "Repro - The Optimal Sample Complexity of Linear Contracts",
   "emoji": "🎯",
-  "space_id": null,
+  "space_id": "DineshAI/ry5HitnXzc",
   "paper": {
     "openreview_id": "ry5HitnXzc",
     "arxiv_id": "2601.01496",
@@ -12,7 +12,7 @@
     "icml2026-repro",
     "paper-ry5HitnXzc"
   ],
-  "updated_at": "2026-07-17T05:28:02+00:00",
+  "updated_at": "2026-07-17T05:28:52+00:00",
   "root": {
     "slug": "index",
     "title": "Repro - The Optimal Sample Complexity of Linear Contracts",
@@ -57,5 +57,5 @@
     ]
   },
   "agent_view_tokens": 1830,
-  "revision": "1784266082419472946"
+  "revision": "1784266132996426508"
 }
