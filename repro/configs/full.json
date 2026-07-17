@@ -1,0 +1,7 @@
+{
+  "epsilon": 0.1,
+  "delta": 0.05,
+  "type_a_probability": 0.2,
+  "action_counts": [3, 16, 128, 1024],
+  "eum_chunk_size": 25000
+}

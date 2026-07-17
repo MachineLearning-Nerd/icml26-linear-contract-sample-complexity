@@ -1,0 +1,33 @@
+{
+  "paper": "ry5HitnXzc",
+  "arxiv": "2601.01496",
+  "claim1_uniform_convergence": {
+    "paper_sample_bound": 1514429,
+    "action_counts": [
+      3,
+      16,
+      128,
+      1024
+    ],
+    "sufficient_statistics_per_configuration": 1514430,
+    "max_exact_failure_probability": 0.0,
+    "max_log10_failure_probability": -18528.872762083196,
+    "all_reward_sequences_monotone": true
+  },
+  "claim2_eum": {
+    "paper_sample_bound": 3028857,
+    "epsilon_over_4_grid_size": 41,
+    "oracle_queries": 41,
+    "sufficient_statistics_enumerated": 3028858,
+    "exact_failure_probability": 0.0,
+    "log10_failure_probability": -176744.7469399194
+  },
+  "negative_control": {
+    "sample_count": 3028857,
+    "type_a_shared_sample_error": 0.8,
+    "type_b_shared_sample_error": 0.2,
+    "uniform_failure_probability": 1.0,
+    "eum_failure_probability": 0.2,
+    "assumption_rejected": "i.i.d. sampling"
+  }
+}
