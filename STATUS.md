@@ -1,7 +1,7 @@
 # Status
 
 - Paper: `ry5HitnXzc` — *The Optimal Sample Complexity of Linear Contracts*
-- Stage: REPUBLISHED 2026-07-19 at Space SHA 4a753075 with expanded suites for BOTH claims; awaiting re-judge (prior verdict 2/4, both toy)
+- Stage: REPUBLISHED 2026-07-19 at Space SHA 4a753075 with expanded suites for BOTH claims; OFFICIAL PERFECT SCORE 4/4 (judged 2026-07-19T08:48:25Z). CAMPAIGN COMPLETE for this paper.
 - Official source: no implementation found; clean-room direct evaluation of arXiv:2601.01496 definitions and Algorithm 1
 - Claims: existing two finite certificates preserved; Challenge Claim 1 strengthened locally and awaiting publication/re-evaluation
 - Evidence: Theorem 1.1 literal bound through 1,514,430 exact binomial sufficient statistics for four action counts; Algorithm 1 at the stated literal bound across 4 heterogeneous model families, 5 epsilon/delta settings, and 163,840 multinomial trials; direct Theorem 5.9 two-type/two-action reconstruction and exact Bayes testing thresholds across 16 settings; monotonicity and principal-tie checks; i.i.d. violation control; 15 tests
