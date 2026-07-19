@@ -26,3 +26,12 @@ exit 0 · 1.6s
 9 passed in 1.20s
 
 ````
+
+
+---
+<!-- trackio-cell
+{"type": "dashboard", "id": "cell_4b7faede3821", "created_at": "2026-07-19T08:44:33+00:00", "title": "Dashboard: repro-the-optimal-sample-complexity-of-linear-contracts", "dashboard_project": "repro-the-optimal-sample-complexity-of-linear-contracts"}
+-->
+**🎯 Trackio dashboard** `repro-the-optimal-sample-complexity-of-linear-contracts`
+
+trackio-local-dashboard://repro-the-optimal-sample-complexity-of-linear-contracts

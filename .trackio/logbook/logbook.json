@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title": "Repro - The Optimal Sample Complexity of Linear Contracts",
+  "title": "Reproduction: The Optimal Sample Complexity of Linear Contracts",
   "emoji": "🎯",
   "space_id": "DineshAI/ry5HitnXzc",
   "paper": {
@@ -12,16 +12,16 @@
     "icml2026-repro",
     "paper-ry5HitnXzc"
   ],
-  "updated_at": "2026-07-17T05:28:52+00:00",
+  "updated_at": "2026-07-19T08:47:04+00:00",
   "root": {
     "slug": "index",
-    "title": "Repro - The Optimal Sample Complexity of Linear Contracts",
+    "title": "Reproduction: The Optimal Sample Complexity of Linear Contracts",
     "file": "pages/index.md",
     "children": [
       {
-        "slug": "overview",
-        "title": "Overview",
-        "file": "pages/overview/page.md",
+        "slug": "executive-summary",
+        "title": "Executive summary",
+        "file": "pages/executive-summary/page.md",
         "children": []
       },
       {
@@ -37,25 +37,19 @@
         "children": []
       },
       {
-        "slug": "methods",
-        "title": "Methods",
-        "file": "pages/methods/page.md",
-        "children": []
-      },
-      {
-        "slug": "negative-controls",
-        "title": "Negative controls",
-        "file": "pages/negative-controls/page.md",
-        "children": []
-      },
-      {
         "slug": "conclusion",
         "title": "Conclusion",
         "file": "pages/conclusion/page.md",
         "children": []
+      },
+      {
+        "slug": "repro-the-optimal-sample-complexity-of-linear-contracts",
+        "title": "repro-the-optimal-sample-complexity-of-linear-contracts",
+        "file": "pages/repro-the-optimal-sample-complexity-of-linear-contracts/page.md",
+        "children": []
       }
     ]
   },
-  "agent_view_tokens": 1830,
-  "revision": "1784266132996426508"
+  "agent_view_tokens": 3749,
+  "revision": "1784450824742884000"
 }

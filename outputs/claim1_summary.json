@@ -1,0 +1,32 @@
+{
+  "paper": "ry5HitnXzc",
+  "claim": "EUM epsilon-approximation and matching lower-bound rate",
+  "upper_bound_source": "arXiv:2601.01496v2 Corollary 1.2 and Algorithm 1",
+  "lower_bound_source": "arXiv:2501.14474v2 Theorem 5.9",
+  "upper_bound_constant_used": 6912,
+  "model_count": 4,
+  "eum_setting_count_per_model": 5,
+  "total_eum_configurations": 20,
+  "multinomial_trials_per_configuration": 8192,
+  "total_multinomial_trials": 163840,
+  "all_eum_trials_within_epsilon": true,
+  "largest_failure_rate_upper_confidence": 0.00036562311837006037,
+  "smallest_tested_delta": 0.01,
+  "largest_best_grid_regret": 0.014231999999999995,
+  "largest_observed_regret": 0.014231999999999995,
+  "lower_bound_configuration_count": 16,
+  "all_lower_bound_wrong_region_regrets_exceed_epsilon": true,
+  "normalized_exact_testing_sample_range": [
+    0.008338454052542434,
+    0.021526529819671184
+  ],
+  "KL_over_epsilon2_range": [
+    128.27412006014407,
+    151.63474893680888
+  ],
+  "source_caveats": [
+    "Corollary 1.2 and Algorithm 1 state constant 6912, while the proof text later invokes 13824.",
+    "The Theorem 5.9 probabilities 1/2 +/- 4 epsilon are valid only for epsilon < 1/8.",
+    "Finite-model trials and executable reduction checks support mechanisms and scaling; they are not proofs of universal asymptotic theorems."
+  ]
+}

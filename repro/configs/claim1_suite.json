@@ -1,0 +1,14 @@
+{
+  "seed": 260101496,
+  "multinomial_trials": 8192,
+  "confidence_level": 0.95,
+  "eum_settings": [
+    {"epsilon": 0.20, "delta": 0.10},
+    {"epsilon": 0.15, "delta": 0.05},
+    {"epsilon": 0.10, "delta": 0.05},
+    {"epsilon": 0.08, "delta": 0.02},
+    {"epsilon": 0.05, "delta": 0.01}
+  ],
+  "lower_bound_epsilons": [0.01, 0.02, 0.04, 0.08],
+  "lower_bound_deltas": [0.10, 0.05, 0.01, 0.001]
+}

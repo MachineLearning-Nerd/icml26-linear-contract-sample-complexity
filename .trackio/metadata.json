@@ -1,5 +1,5 @@
 {
-  "space_id": null,
+  "space_id": "DineshAI/ry5HitnXzc",
   "emoji": "🎯",
   "created_at": "2026-07-17T05:27:02+00:00",
   "paper": {
@@ -11,8 +11,34 @@
     "icml2026-repro",
     "paper-ry5HitnXzc"
   ],
-  "last_page": "negative-controls",
-  "autosync": null,
-  "private": null,
-  "local_dashboards": {}
+  "last_page": "conclusion",
+  "autosync": false,
+  "private": false,
+  "title": "Reproduction: The Optimal Sample Complexity of Linear Contracts",
+  "local_dashboards": {
+    "repro-the-optimal-sample-complexity-of-linear-contracts": null
+  },
+  "local_artifacts": [
+    "repro-the-optimal-sample-complexity-of-linear-contracts/repro-bundle:v0"
+  ],
+  "local_path_artifacts": [
+    {
+      "path": "outputs/claim2_uniform_suite.csv",
+      "abs_path": "/Users/dineshjinjala/Documents/AllCode/ICMLPapers/papers/icml26-repro-ry5HitnXzc-linear-contract-sample-complexity/outputs/claim2_uniform_suite.csv",
+      "size": 3528,
+      "artifact_type": "dataset"
+    },
+    {
+      "path": "outputs/claim1_lower_bound.csv",
+      "abs_path": "/Users/dineshjinjala/Documents/AllCode/ICMLPapers/papers/icml26-repro-ry5HitnXzc-linear-contract-sample-complexity/outputs/claim1_lower_bound.csv",
+      "size": 4014,
+      "artifact_type": "dataset"
+    },
+    {
+      "path": "outputs/claim1_eum_suite.csv",
+      "abs_path": "/Users/dineshjinjala/Documents/AllCode/ICMLPapers/papers/icml26-repro-ry5HitnXzc-linear-contract-sample-complexity/outputs/claim1_eum_suite.csv",
+      "size": 3905,
+      "artifact_type": "dataset"
+    }
+  ]
 }

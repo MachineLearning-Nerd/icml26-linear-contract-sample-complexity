@@ -1,0 +1,25 @@
+{
+  "paper": "ry5HitnXzc",
+  "claim": "uniform convergence of every linear contract at the stated Theorem 1.1 bound",
+  "bound": "n = ceil(3456 * ln(4/delta) / epsilon^2)",
+  "sup_computation": "exact: deviation curve is piecewise linear with breakpoints only at model critical points",
+  "model_count": 4,
+  "settings_per_model": 5,
+  "total_configurations": 20,
+  "multinomial_trials_per_configuration": 8192,
+  "total_trials": 163840,
+  "all_trials_within_epsilon": true,
+  "all_failure_rates_certified_below_delta": true,
+  "largest_max_uniform_deviation": 0.0027767319277108293,
+  "smallest_epsilon_margin": 0.04940825351842977,
+  "negative_control_n16": {
+    "failed_trials": 4486,
+    "trials": 8192,
+    "max_uniform_deviation": 0.3625,
+    "rejection_power_demonstrated": true
+  },
+  "source_caveats": [
+    "Theorem 1.1's constant is taken literally as 3456 from the paper's statement.",
+    "Finite-model trials support the stated finite-n bound; they are not a proof of the universal theorem."
+  ]
+}

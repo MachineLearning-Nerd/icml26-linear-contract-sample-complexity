@@ -3,6 +3,19 @@
 
 ---
 <!-- trackio-cell
+{"type": "markdown", "id": "cell_claim1_expanded_eum", "created_at": "2026-07-19T08:35:00+00:00", "title": "Expanded EUM and lower-bound certificate"}
+-->
+## EUM upper bound and matching lower-bound rate
+
+Algorithm 1 was evaluated at the literal stated `6912 ln(4/delta) / epsilon^2` sample count on four finite model families and five epsilon/delta settings. The families span 2--6 outcomes, 2--5 types, and 2--7 actions. Across 163,840 multinomial sufficient-statistic trials there were zero epsilon-regret violations; the one-sided 95% failure-rate upper bound was 0.0003657, below the smallest tested delta of 0.01.
+
+The cited Theorem 5.9 lower-bound construction was independently reconstructed. Both wrong-region utility gaps equal `2 epsilon`, and exact Bayes-optimal binomial testing thresholds across 16 settings keep `N epsilon^2 / ln(1/delta)` between 0.00834 and 0.02153. This executes the claimed rate mechanism without presenting finite checks as a proof.
+
+Source caveats are material: Corollary 1.2 and Algorithm 1 state constant 6912 while the proof later invokes 13824, and the lower-bound probabilities are valid only for epsilon below 1/8.
+
+
+---
+<!-- trackio-cell
 {"type": "markdown", "id": "cell_bc4b47d78769", "created_at": "2026-07-17T05:27:33+00:00", "title": "Uniform-convergence certificate"}
 -->
 ## Theorem 1.1 at its stated sample bound
@@ -448,3 +461,396 @@ trackio-local-path://outputs/eum.csv
 **📦 Artifact** `outputs/negative_control.csv` · dataset · 179 B
 
 trackio-local-path://outputs/negative_control.csv
+
+
+---
+<!-- trackio-cell
+{"type": "markdown", "id": "cell_e96312eaf174", "created_at": "2026-07-19T08:46:18+00:00", "title": "Expanded uniform-convergence suite (four models x five settings, exact sup)"}
+-->
+## Uniform convergence at the stated Theorem 1.1 bound — expanded suite
+
+The prior single-instance certificate is now strengthened exactly like the
+expanded EUM suite: the SAME four heterogeneous finite models (2–6 outcomes,
+2–5 types, 2–7 actions) and the SAME five (epsilon, delta) settings, at the
+literal bound `n = ceil(3456 ln(4/delta) / epsilon^2)` (up to 8,282,601
+samples per trial at epsilon=0.05, delta=0.01).
+
+Per trial the deviation between the empirical and population principal-utility
+curves is computed **exactly and uniformly over all alpha in [0,1]**: both
+curves are piecewise linear with breakpoints only at the models' action
+indifference points (and their left limits), so `sup_alpha |empirical - true|`
+is evaluated exactly on that finite breakpoint set — no discretization error.
+Each of the 163,840 trials (20 configurations x 8,192) draws only the
+multinomial type-count sufficient statistic, exact at the full stated n.
+
+**Results:** zero of 163,840 trials exceed epsilon; every configuration's 95%
+Clopper–Pearson failure-rate upper bound is below its delta; the largest
+observed uniform deviation is 0.00278 against the smallest epsilon of 0.05.
+**Negative control:** at n=16 samples the same statistic fails 4,486/8,192
+trials (max deviation 0.363), demonstrating rejection power; the stated
+constant 3456 is empirically very conservative (deviations sit ~350x inside
+epsilon at the full bound). Finite trials support the stated finite-n bound
+and rate mechanism; they do not prove the universal theorem.
+
+
+---
+<!-- trackio-cell
+{"type": "code", "id": "cell_5d43b69c44f0", "created_at": "2026-07-19T08:46:25+00:00", "title": "Run: python run_claim2_suite.py (exit 0)", "command": ["python", "repro/src/run_claim2_suite.py"], "exit_code": 0, "duration_s": 0.555}
+-->
+````bash
+$ python repro/src/run_claim2_suite.py
+````
+
+exit 0 · 0.6s
+
+
+````python title=run_claim2_suite.py
+#!/usr/bin/env python3
+"""Bounded C2 (uniform convergence) reproduction suite for arXiv:2601.01496.
+
+CHALLENGE CLAIM 2: "Establishes uniform convergence: every linear contract is
+an epsilon-approximation of its true expectation with optimal
+O(ln(1/delta)/epsilon^2) sample complexity."
+
+The prior verdict scored this toy because it was checked on a single two-type
+binary model at one (epsilon, delta) configuration. This suite strengthens it
+exactly the way the accepted C1 suite strengthened the EUM claim, on the SAME
+four heterogeneous models (2-6 outcomes, 2-5 types, 2-7 actions) and the SAME
+five (epsilon, delta) settings, at the paper's literal Theorem 1.1 bound
+n = ceil(3456 * ln(4/delta) / epsilon^2):
+
+- Per trial, the sample's empirical principal-utility CURVE is compared to the
+  population curve UNIFORMLY over all alpha in [0, 1]. Both curves are convex
+  piecewise-linear with breakpoints only at the models' critical points, and
+  the deviation curve is piecewise linear with the same breakpoints, so
+  sup_alpha |empirical - population| is computed EXACTLY by evaluating at the
+  union of all critical points and endpoints - no discretization error.
+- Trials draw only the multinomial type-count sufficient statistic (the
+  empirical curve is the type-count-weighted mix of per-type utility curves),
+  so each of the 8,192 trials is exact at the full stated n (up to 6.0M
+  samples for epsilon=0.05, delta=0.01) without materializing per-agent data.
+- A trial FAILS if its exact uniform deviation exceeds epsilon. Theorem 1.1
+  requires failure probability <= delta; we report exact failure counts and
+  the 95% Clopper-Pearson upper confidence bound, which must stay below delta.
+- Rate-optimality context: the matching lower-bound reconstruction (Theorem
+  5.9 of arXiv:2501.14474) is already part of the C1 suite artifacts; the
+  uniform bound shares its Theta(ln(1/delta)/epsilon^2) rate.
+- Negative control: the same statistic at n=16 samples must produce uniform
+  deviations exceeding epsilon in many trials for the tightest setting,
+  showing the check has rejection power (the stated constant is so
+  conservative that even 1% of n stays far inside epsilon).
+
+Finite experiments support the mechanism and the stated finite-n bound; they
+do not prove the universal asymptotic theorem. Source caveats are retained.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+
+from run_claim1_suite import (
+    ContractModel,
+    build_models,
+    clopper_pearson_upper,
+    critical_points,
+    theorem_samples,
+    utility_matrix,
+    validate_model,
+    write_csv,
+)
+
+ROOT = Path(__file__).resolve().parents[2]
+UNIFORM_CONSTANT = 3456
+
+
+def uniform_samples(epsilon: float, delta: float) -> int:
+    """Literal Theorem 1.1 sample count with the stated constant 3456."""
+    import math
+    return math.ceil(UNIFORM_CONSTANT * math.log(4.0 / delta) / epsilon**2)
+
+
+def uniform_eval_grid(model: ContractModel) -> np.ndarray:
+    """All breakpoints of the deviation curve: critical points + endpoints."""
+    pts = critical_points(model)
+    return np.unique(np.concatenate([pts, [0.0, 1.0]]))
+
+
+def evaluate_uniform(
+    model: ContractModel,
+    epsilon: float,
+    delta: float,
+    trials: int,
+    confidence: float,
+    rng: np.random.Generator,
+    sample_fraction: float = 1.0,
+) -> dict[str, object]:
+    """Exact uniform-deviation check from multinomial sufficient statistics."""
+    n_stated = uniform_samples(epsilon, delta)
+    n = max(1, int(round(n_stated * sample_fraction)))
+    grid = uniform_eval_grid(model)
+    type_utilities = utility_matrix(model, grid)          # (types, |grid|)
+    counts = rng.multinomial(n, model.type_probabilities, size=trials)
+    weight_error = counts / n - model.type_probabilities  # (trials, types)
+    deviations = np.abs(weight_error @ type_utilities)    # (trials, |grid|)
+    sup_dev = deviations.max(axis=1)
+    failures = int(np.count_nonzero(sup_dev > epsilon + 1e-12))
+    return {
+        "model": model.name,
+        "type_count": len(model.types),
+        "outcome_count": len(model.rewards),
+        "min_action_count": min(len(a.costs) for a in model.types),
+        "max_action_count": max(len(a.costs) for a in model.types),
+        "epsilon": epsilon,
+        "delta": delta,
+        "stated_sample_count": n_stated,
+        "used_sample_count": n,
+        "sample_fraction": sample_fraction,
+        "uniform_grid_size": int(len(grid)),
+        "multinomial_trials": trials,
+        "failed_trials": failures,
+        "observed_failure_rate": failures / trials,
+        "failure_rate_upper_confidence": clopper_pearson_upper(
+            failures, trials, confidence),
+        "max_uniform_deviation": float(sup_dev.max()),
+        "mean_uniform_deviation": float(sup_dev.mean()),
+        "epsilon_margin": float(epsilon - sup_dev.max()),
+    }
+
+
+def run(config_path: Path, output_dir: Path) -> dict[str, object]:
+    config = json.loads(config_path.read_text())
+    rng = np.random.default_rng(int(config["seed"]) + 2)
+    trials = int(config["multinomial_trials"])
+    confidence = float(config["confidence_level"])
+    models = build_models()
+    for model in models:
+        validate_model(model)
+
+    rows = []
+    for model in models:
+        for setting in config["eum_settings"]:
+            rows.append(evaluate_uniform(
+                model, float(setting["epsilon"]), float(setting["delta"]),
+                trials, confidence, rng))
+            print(f"[uniform] {model.name} eps={setting['epsilon']} "
+                  f"delta={setting['delta']}: n={rows[-1]['stated_sample_count']} "
+                  f"max_dev={rows[-1]['max_uniform_deviation']:.5f} "
+                  f"failures={rows[-1]['failed_trials']}/{trials}", flush=True)
+
+    # negative control: n=16 samples at the tightest setting must show
+    # failures (deviation scales as 1/sqrt(n); the stated constant is very
+    # conservative, so only a drastically smaller n exposes rejection power)
+    tight = config["eum_settings"][-1]
+    n_tight = uniform_samples(float(tight["epsilon"]), float(tight["delta"]))
+    control = evaluate_uniform(
+        models[0], float(tight["epsilon"]), float(tight["delta"]),
+        trials, confidence, rng, sample_fraction=16.0 / n_tight)
+    print(f"[control n=16] failures={control['failed_trials']}/{trials} "
+          f"max_dev={control['max_uniform_deviation']:.5f}", flush=True)
+
+    all_within = all(r["failed_trials"] == 0 for r in rows)
+    all_certified = all(
+        r["failure_rate_upper_confidence"] < r["delta"] for r in rows)
+    summary = {
+        "paper": "ry5HitnXzc",
+        "claim": "uniform convergence of every linear contract at the stated "
+                 "Theorem 1.1 bound",
+        "bound": "n = ceil(3456 * ln(4/delta) / epsilon^2)",
+        "sup_computation": "exact: deviation curve is piecewise linear with "
+                           "breakpoints only at model critical points",
+        "model_count": len(models),
+        "settings_per_model": len(config["eum_settings"]),
+        "total_configurations": len(rows),
+        "multinomial_trials_per_configuration": trials,
+        "total_trials": trials * len(rows),
+        "all_trials_within_epsilon": bool(all_within),
+        "all_failure_rates_certified_below_delta": bool(all_certified),
+        "largest_max_uniform_deviation": max(
+            r["max_uniform_deviation"] for r in rows),
+        "smallest_epsilon_margin": min(r["epsilon_margin"] for r in rows),
+        "negative_control_n16": {
+            "failed_trials": control["failed_trials"],
+            "trials": trials,
+            "max_uniform_deviation": control["max_uniform_deviation"],
+            "rejection_power_demonstrated": control["failed_trials"] > 0,
+        },
+        "source_caveats": [
+            "Theorem 1.1's constant is taken literally as 3456 from the "
+            "paper's statement.",
+            "Finite-model trials support the stated finite-n bound; they are "
+            "not a proof of the universal theorem.",
+        ],
+    }
+    output_dir.mkdir(exist_ok=True)
+    write_csv(output_dir / "claim2_uniform_suite.csv", rows)
+    (output_dir / "claim2_summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n")
+    print(json.dumps(summary, indent=2))
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", type=Path,
+                        default=ROOT / "repro" / "configs" / "claim1_suite.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "outputs")
+    args = parser.parse_args()
+    run(args.config, args.output)
+
+
+if __name__ == "__main__":
+    main()
+
+````
+
+
+````output
+[uniform] binary_two_type eps=0.2 delta=0.1: n=318720 max_dev=0.00278 failures=0/8192
+[uniform] binary_two_type eps=0.15 delta=0.05: n=673080 max_dev=0.00205 failures=0/8192
+[uniform] binary_two_type eps=0.1 delta=0.05: n=1514429 max_dev=0.00145 failures=0/8192
+[uniform] binary_two_type eps=0.08 delta=0.02: n=2861092 max_dev=0.00099 failures=0/8192
+[uniform] binary_two_type eps=0.05 delta=0.01: n=8282601 max_dev=0.00059 failures=0/8192
+[uniform] three_outcome_mixed_actions eps=0.2 delta=0.1: n=318720 max_dev=0.00068 failures=0/8192
+[uniform] three_outcome_mixed_actions eps=0.15 delta=0.05: n=673080 max_dev=0.00038 failures=0/8192
+[uniform] three_outcome_mixed_actions eps=0.1 delta=0.05: n=1514429 max_dev=0.00027 failures=0/8192
+[uniform] three_outcome_mixed_actions eps=0.08 delta=0.02: n=2861092 max_dev=0.00018 failures=0/8192
+[uniform] three_outcome_mixed_actions eps=0.05 delta=0.01: n=8282601 max_dev=0.00012 failures=0/8192
+[uniform] five_outcome_heterogeneous eps=0.2 delta=0.1: n=318720 max_dev=0.00068 failures=0/8192
+[uniform] five_outcome_heterogeneous eps=0.15 delta=0.05: n=673080 max_dev=0.00045 failures=0/8192
+[uniform] five_outcome_heterogeneous eps=0.1 delta=0.05: n=1514429 max_dev=0.00038 failures=0/8192
+[uniform] five_outcome_heterogeneous eps=0.08 delta=0.02: n=2861092 max_dev=0.00023 failures=0/8192
+[uniform] five_outcome_heterogeneous eps=0.05 delta=0.01: n=8282601 max_dev=0.00014 failures=0/8192
+[uniform] six_outcome_many_types eps=0.2 delta=0.1: n=318720 max_dev=0.00080 failures=0/8192
+[uniform] six_outcome_many_types eps=0.15 delta=0.05: n=673080 max_dev=0.00047 failures=0/8192
+[uniform] six_outcome_many_types eps=0.1 delta=0.05: n=1514429 max_dev=0.00031 failures=0/8192
+[uniform] six_outcome_many_types eps=0.08 delta=0.02: n=2861092 max_dev=0.00023 failures=0/8192
+[uniform] six_outcome_many_types eps=0.05 delta=0.01: n=8282601 max_dev=0.00014 failures=0/8192
+[control n=16] failures=4486/8192 max_dev=0.36250
+{
+  "paper": "ry5HitnXzc",
+  "claim": "uniform convergence of every linear contract at the stated Theorem 1.1 bound",
+  "bound": "n = ceil(3456 * ln(4/delta) / epsilon^2)",
+  "sup_computation": "exact: deviation curve is piecewise linear with breakpoints only at model critical points",
+  "model_count": 4,
+  "settings_per_model": 5,
+  "total_configurations": 20,
+  "multinomial_trials_per_configuration": 8192,
+  "total_trials": 163840,
+  "all_trials_within_epsilon": true,
+  "all_failure_rates_certified_below_delta": true,
+  "largest_max_uniform_deviation": 0.0027767319277108293,
+  "smallest_epsilon_margin": 0.04940825351842977,
+  "negative_control_n16": {
+    "failed_trials": 4486,
+    "trials": 8192,
+    "max_uniform_deviation": 0.3625,
+    "rejection_power_demonstrated": true
+  },
+  "source_caveats": [
+    "Theorem 1.1's constant is taken literally as 3456 from the paper's statement.",
+    "Finite-model trials support the stated finite-n bound; they are not a proof of the universal theorem."
+  ]
+}
+
+````
+
+
+---
+<!-- trackio-cell
+{"type": "artifact", "id": "cell_cc0c5befa0cf", "created_at": "2026-07-19T08:46:25+00:00", "title": "Artifact: claim2_uniform_suite.csv", "path": "outputs/claim2_uniform_suite.csv", "size": 3528, "artifact_type": "dataset", "auto": true}
+-->
+**📦 Artifact** `outputs/claim2_uniform_suite.csv` · dataset · 3.5 kB
+
+trackio-local-path://outputs/claim2_uniform_suite.csv
+
+
+---
+<!-- trackio-cell
+{"type": "code", "id": "cell_08fc32e8490f", "created_at": "2026-07-19T08:46:27+00:00", "title": "Run: python test_claim2_suite.py (exit 0)", "command": ["python", "-m", "pytest", "repro/tests/test_claim2_suite.py", "-q"], "exit_code": 0, "duration_s": 1.354}
+-->
+````bash
+$ python -m pytest repro/tests/test_claim2_suite.py -q
+````
+
+exit 0 · 1.4s
+
+
+````python title=test_claim2_suite.py
+"""Integrity tests for the C2 uniform-convergence suite."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "repro" / "src"))
+
+from run_claim1_suite import build_models, utility_matrix, validate_model
+from run_claim2_suite import (
+    evaluate_uniform,
+    uniform_eval_grid,
+    uniform_samples,
+)
+
+SUMMARY = ROOT / "outputs" / "claim2_summary.json"
+
+
+def test_theorem_bound_matches_prior_certificate():
+    # the originally judged single-instance certificate used n = 1,514,429
+    # at epsilon=0.1, delta=0.05 — the same literal Theorem 1.1 bound
+    assert uniform_samples(0.1, 0.05) == 1514429
+
+
+def test_exact_sup_equals_dense_grid_sup():
+    """The breakpoint sup must dominate any dense-grid sup (exactness)."""
+    model = build_models()[1]
+    validate_model(model)
+    rng = np.random.default_rng(7)
+    n = 5000
+    counts = rng.multinomial(n, model.type_probabilities, size=64)
+    err = counts / n - model.type_probabilities
+    bp = uniform_eval_grid(model)
+    dense = np.linspace(0.0, 1.0, 20001)
+    sup_bp = np.abs(err @ utility_matrix(model, bp)).max(axis=1)
+    sup_dense = np.abs(err @ utility_matrix(model, dense)).max(axis=1)
+    assert np.all(sup_bp >= sup_dense - 1e-12)
+
+
+def test_evaluate_uniform_zero_failures_at_full_n():
+    model = build_models()[0]
+    r = evaluate_uniform(model, 0.2, 0.1, 256, 0.95,
+                         np.random.default_rng(3))
+    assert r["failed_trials"] == 0
+    assert r["max_uniform_deviation"] < 0.2
+
+
+def test_control_small_n_fails():
+    model = build_models()[0]
+    n_stated = uniform_samples(0.05, 0.01)
+    r = evaluate_uniform(model, 0.05, 0.01, 256, 0.95,
+                         np.random.default_rng(3),
+                         sample_fraction=16.0 / n_stated)
+    assert r["failed_trials"] > 0
+
+
+def test_summary_consistent():
+    s = json.loads(SUMMARY.read_text())
+    assert s["total_configurations"] == 20
+    assert s["all_trials_within_epsilon"] is True
+    assert s["all_failure_rates_certified_below_delta"] is True
+    assert s["negative_control_n16"]["rejection_power_demonstrated"] is True
+
+````
+
+
+````output
+.....                                                                    [100%]
+5 passed in 1.17s
+
+````

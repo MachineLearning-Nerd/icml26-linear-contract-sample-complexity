@@ -18,6 +18,16 @@ from run_contracts import (
     make_types,
     theorem_samples,
 )
+from run_claim1_suite import (
+    build_lower_bound_models,
+    build_models,
+    exact_bayes_error,
+    lower_bound_utilities,
+    minimum_testing_samples,
+    population_optimum,
+    principal_utility as suite_principal_utility,
+    validate_model,
+)
 
 
 def test_principal_favoring_tie_selects_higher_reward_action():
@@ -71,3 +81,46 @@ def test_persisted_full_certificate_and_correlated_control():
     assert claim2["epsilon_over_4_grid_size"] == 41
     assert summary["negative_control"]["uniform_failure_probability"] == pytest.approx(1.0)
     assert summary["negative_control"]["eum_failure_probability"] == pytest.approx(0.2)
+
+
+def test_claim1_suite_models_are_valid_and_structurally_diverse():
+    models = build_models()
+    assert len(models) == 4
+    assert {len(model.rewards) for model in models} == {2, 3, 5, 6}
+    assert {len(model.types) for model in models} == {2, 3, 4, 5}
+    assert max(len(agent.costs) for model in models for agent in model.types) == 7
+    for model in models:
+        validate_model(model)
+        optimum, alpha = population_optimum(model)
+        assert 0.0 <= alpha <= 1.0
+        assert 0.0 <= optimum <= 1.0
+
+
+def test_theorem_5_9_lower_bound_types_switch_and_have_two_epsilon_gap():
+    epsilon = 0.04
+    identities = lower_bound_utilities(epsilon)
+    assert identities["D1_wrong_region_regret"] == pytest.approx(2 * epsilon)
+    assert identities["D2_wrong_region_regret"] == pytest.approx(2 * epsilon)
+
+    # Reconstruct theta_2: action 0 has expected reward 0 and cost 0;
+    # action 1 has expected reward 1/2 and cost 1/4, switching at alpha=1/2.
+    lower_model = build_lower_bound_models(epsilon)[0]
+    theta_2 = lower_model.types[1]
+    assert suite_principal_utility(lower_model, theta_2, 0.49) == pytest.approx(0.0)
+    assert suite_principal_utility(lower_model, theta_2, 0.50) == pytest.approx(0.25)
+
+
+@pytest.mark.parametrize("epsilon,delta", [(0.01, 0.05), (0.02, 0.01), (0.04, 0.001)])
+def test_exact_lower_bound_testing_threshold_is_minimal(epsilon, delta):
+    minimum = minimum_testing_samples(epsilon, delta)
+    assert exact_bayes_error(minimum, epsilon) <= delta
+    assert exact_bayes_error(minimum - 1, epsilon) > delta
+
+
+def test_persisted_claim1_suite_covers_full_bounds_and_lower_construction():
+    summary = json.loads((ROOT / "outputs/claim1_summary.json").read_text())
+    assert summary["total_eum_configurations"] == 20
+    assert summary["total_multinomial_trials"] == 163_840
+    assert summary["all_eum_trials_within_epsilon"]
+    assert summary["largest_failure_rate_upper_confidence"] < summary["smallest_tested_delta"]
+    assert summary["all_lower_bound_wrong_region_regrets_exceed_epsilon"]
