@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "title": "Repro - The Optimal Sample Complexity of Linear Contracts",
-  "emoji": "\ud83c\udfaf",
+  "emoji": "🎯",
   "space_id": "DineshAI/ry5HitnXzc",
   "paper": {
     "openreview_id": "ry5HitnXzc",
@@ -12,7 +12,7 @@
     "icml2026-repro",
     "paper-ry5HitnXzc"
   ],
-  "updated_at": "2026-07-22T15:19:36+00:00",
+  "updated_at": "2026-07-22T15:28:00+00:00",
   "root": {
     "slug": "index",
     "title": "Repro - The Optimal Sample Complexity of Linear Contracts",
@@ -38,13 +38,13 @@
       },
       {
         "slug": "claim-lemma-2-1-monotone",
-        "title": "Claim 4 \u2014 Lemma 2.1 (reward monotone in \u03b1)",
+        "title": "Claim 4 — Lemma 2.1 (reward monotone in α)",
         "file": "pages/claim-lemma-2-1-monotone/page.md",
         "children": []
       },
       {
         "slug": "claim-lemma-2-2-cover",
-        "title": "Claim 5 \u2014 Lemma 2.2 (L2 cover O(1/\u03bd\u00b2))",
+        "title": "Claim 5 — Lemma 2.2 (L2 cover O(1/ν²))",
         "file": "pages/claim-lemma-2-2-cover/page.md",
         "children": []
       },
@@ -68,18 +68,24 @@
       },
       {
         "slug": "claim-sample-complexity",
-        "title": "Claims \u2014 sample complexity",
+        "title": "Claims — sample complexity",
         "file": "pages/claim-sample-complexity/page.md",
         "children": []
       },
       {
         "slug": "all-claims-expanded-audit",
-        "title": "All five claims \u2014 expanded executions and proof-chain audit",
+        "title": "All five claims — expanded executions and proof-chain audit",
         "file": "pages/all-claims-expanded-audit/page.md",
+        "children": []
+      },
+      {
+        "slug": "claim-lemma-2-1-exact",
+        "title": "Claim 4 — exact universal Lemma 2.1 audit",
+        "file": "pages/claim-lemma-2-1-exact/page.md",
         "children": []
       }
     ]
   },
   "agent_view_tokens": 5310,
-  "revision": 1784733576000000000
+  "revision": 1784733576000000001
 }
