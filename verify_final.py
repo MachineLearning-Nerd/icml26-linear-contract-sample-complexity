@@ -111,3 +111,7 @@ def main() -> None:
     print("lower_bound_reconstruction=PASS")
     print("negative_controls=PASS")
     print("focused_tests=PASS")
+
+
+if __name__ == "__main__":
+    main()
