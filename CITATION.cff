@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this audit, please cite The Optimal Sample Complexity of Linear Contracts and identify the reproduction repository."
+title: "icml26-linear-contract-sample-complexity: Independent reproduction and evidence audit"
+type: software
+version: "0.1.0"
+repository-code: "https://github.com/MachineLearning-Nerd/icml26-linear-contract-sample-complexity"
+url: "https://github.com/MachineLearning-Nerd/icml26-linear-contract-sample-complexity"
+authors:
+  - name: MachineLearning-Nerd
+preferred-citation:
+  type: article
+  title: "The Optimal Sample Complexity of Linear Contracts"
+  authors:
+    - given-names: Mikael Møller
+      family-names: Høgsgaard
+  year: 2026
+  journal: "arXiv preprint arXiv:2601.01496"
+  doi: "10.48550/arXiv.2601.01496"
+  url: "https://arxiv.org/abs/2601.01496"

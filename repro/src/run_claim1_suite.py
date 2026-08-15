@@ -390,7 +390,7 @@ def run(config_path: Path, output_dir: Path) -> dict[str, object]:
         "paper": "ry5HitnXzc",
         "claim": "EUM epsilon-approximation and matching lower-bound rate",
         "upper_bound_source": "arXiv:2601.01496v2 Corollary 1.2 and Algorithm 1",
-        "lower_bound_source": "arXiv:2501.14474v2 Theorem 5.9",
+        "lower_bound_source": "arXiv:2501.14474 Theorem 5.9",
         "upper_bound_constant_used": STATED_EUM_CONSTANT,
         "model_count": len(models),
         "eum_setting_count_per_model": len(config["eum_settings"]),

@@ -1,24 +1,84 @@
 # Source and scope audit
 
-- Paper: *The Optimal Sample Complexity of Linear Contracts*, OpenReview `ry5HitnXzc`, arXiv:2601.01496.
-- Official implementation: none located.  A GitHub repository-title search returned no project.
-- Reproduction method: clean-room implementation of the finite-agent model, Theorem 1.1 / Corollary 1.2 constants, and Algorithm 1 from the paper.
+This repository separates paper statements, a clean-room implementation, and
+finite executable evidence.
 
-The paper defines a linear contract as `alpha r` for `alpha` in `[0,1]`.  An agent chooses the action maximizing expected payment minus cost; ties are resolved in the principal's favor.  `run_contracts.py` implements these rules directly.  Its two outcomes have reward vector `(0,1)`, and two finite agent types create action changes at `alpha=0.4` and `alpha=0.8`.  The type-A expected reward is always at least the type-B reward; the program evaluates both sides of each breakpoint and confirms the paper's monotonic expected-reward property.
+## Paper and source records
 
-For Theorem 1.1, the paper gives `s >= 3456 ln(4/delta) / epsilon^2`; for Corollary 1.2 it gives `s >= 6912 ln(4/delta) / epsilon^2` and evaluates the discrete `epsilon/4` grid.  With a binary type distribution, each i.i.d. sample sequence is summarized exactly by its number of type-A observations.  The uniform error is therefore `|K/s-p|` times the directly enumerated maximum type-utility difference.  The code calculates the exact binomial tail in log space; when the library survival function saturates, it independently sums log-PMF values, so extremely small but finite probabilities remain reportable.
+- Paper: [The Optimal Sample Complexity of Linear Contracts](https://arxiv.org/abs/2601.01496)
+- OpenReview: [ry5HitnXzc](https://openreview.net/forum?id=ry5HitnXzc)
+- Author: Mikael Møller Høgsgaard
+- Current arXiv record: v3, revised 27 July 2026
+- Expanded-suite source label: arXiv 2601.01496v2
+- Official implementation: none located during the original repository audit
 
-The EUM certificate does not infer its result from uniform convergence: it streams every `K=0,...,s`, computes all prescribed grid utilities, applies the EUM argmax, and sums the exact probability of the resulting population-suboptimal ranges.  The correlated-sample negative control deliberately violates i.i.d. sampling and fails, demonstrating that the positive result is not obtained by a vacuous always-success test.
+The current arXiv HTML continues to state 3456 for Theorem 1.1, 6912 for
+Corollary 1.2 and Algorithm 1, and the epsilon/4 grid. The expanded output
+metadata retains the v2 label because those runs were generated against that
+source version. No finite run here is presented as a proof of the current
+universal theorem.
 
-This does not empirically prove the paper's distribution-free theorems.  It is an exact full-bound finite instance that makes their definitions, sample constants, tie convention, monotonicity mechanism, and i.i.d. boundary condition auditable.
+The cited lower-bound source is [The Pseudo-Dimension of
+Contracts](https://arxiv.org/abs/2501.14474), by Paul Duetting, Michal Feldman,
+Tomasz Ponitka, and Ermis Soumalias. The public arXiv record has no v2; this
+audit therefore refers to arXiv:2501.14474 without inventing a version suffix.
 
-## Challenge Claim 1: expanded EUM and lower-bound audit
+## Mathematical model
 
-The challenge claim combines Corollary 1.2's EUM upper bound with the lower bound it cites. The expanded certificate therefore keeps the two sources and two checks separate:
+The paper defines a linear contract as alpha r for alpha in [0, 1]. An agent
+chooses the action maximizing expected payment minus cost; ties are resolved
+in the principal's favor. The principal receives the remaining share of the
+expected reward.
 
-- arXiv:2601.01496v2, Corollary 1.2 and Algorithm 1 state `s >= 6912 ln(4/delta) / epsilon^2` and the `epsilon/4` grid. `run_claim1_suite.py` runs that literal stated count for five epsilon/delta settings on four distributions whose models have 2--6 outcomes, 2--5 types, and heterogeneous 2--7-action structures. Each trial draws a multinomial type-count vector, which is a sufficient statistic for all empirical grid utilities.
-- arXiv:2501.14474v2, Theorem 5.9 constructs two two-action types. Type 1 always yields expected reward `1/2`; type 2 switches from reward `0` to `1/2` at `alpha=1/2`. Its two type distributions use Type-1 probabilities `1/2 - 4 epsilon` and `1/2 + 4 epsilon`. The implementation checks both wrong-region regrets equal `2 epsilon`, then computes the exact Bayes error of distinguishing the corresponding binomials and the smallest sample count attaining each delta.
+The clean-room code models finite agent types, outcome distributions, action
+costs, and the type distribution. It checks the expected-reward monotonicity
+used by the paper, the theorem constants, the EUM epsilon/4 grid, and the
+piecewise-linear utility curves.
 
-The lower-bound computation is not a replacement proof. Its purpose is to execute the paper's reduction and verify that the exact distinguishing thresholds have constant-order `N epsilon^2 / ln(1/delta)` over the tested range. Likewise, observing no failures at the very conservative stated EUM constant supports the finite models but cannot establish a distribution-free theorem.
+## Expanded EUM and lower-bound audit
 
-Two source-level limitations are recorded rather than silently repaired. First, the main paper's Corollary 1.2 and Algorithm 1 state constant `6912`, but the proof later invokes `13824`; this artifact evaluates the stated algorithmic bound. Second, probabilities `1/2 +/- 4 epsilon` in Theorem 5.9 require `epsilon < 1/8`, so the lower-bound grid is restricted to `epsilon <= 0.08`.
+repro/src/run_claim1_suite.py evaluates the literal Corollary 1.2 and
+Algorithm 1 bound 6912 ln(4/delta) / epsilon² on:
+
+- four heterogeneous model families;
+- five epsilon/delta settings;
+- 20 total model/settings configurations;
+- 8,192 multinomial sufficient-statistic trials per configuration;
+- 163,840 total EUM trials.
+
+The same producer reconstructs the two-type/two-action lower-bound instance
+from Theorem 5.9. It checks both wrong-region regrets equal 2 epsilon and
+computes exact Bayes-optimal binomial testing thresholds over 16 settings.
+
+## Expanded uniform-convergence audit
+
+repro/src/run_claim2_suite.py evaluates the literal Theorem 1.1 bound
+3456 ln(4/delta) / epsilon² on the same 20 configurations and 163,840 trials.
+For each trial it computes the supremum of the empirical-versus-population
+utility deviation exactly at the union of model breakpoints; no dense-grid
+approximation is used.
+
+The n=16 negative control fails 4,486 of 8,192 trials and reaches maximum
+uniform deviation 0.3625. This demonstrates rejection power and makes the
+positive result less likely to be an always-success test.
+
+## Exact structural audits
+
+- verify_lemma_2_1_exact.py expands the revealed-preference identity with exact
+  rational polynomial arithmetic and checks ordered parameter pairs.
+- audit_lemma_2_1_exact.py independently treats best responses as the upper
+  envelope of affine lines and rejects a planted lower-envelope control.
+- audit_proof_chain.py checks the 3456 arithmetic, the cover rescaling, the
+  bounded-utility norm step, and the 6912 versus 13824 source discrepancy.
+
+These are algebraic and deterministic audits of the selected proof steps. They
+are not a formal proof-assistant verification of the entire paper.
+
+## Limitations retained
+
+The 6912 constant is evaluated as stated by the algorithm even though the
+proof later invokes 13824. The lower-bound probability construction requires
+epsilon < 1/8. Finite models, exact tails, and negative controls support the
+implementation and tested mechanisms but cannot establish a theorem quantified
+over every admissible distribution. The application-level experiments are not
+claimed as reproduced.

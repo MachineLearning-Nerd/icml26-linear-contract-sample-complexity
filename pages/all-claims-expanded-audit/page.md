@@ -48,7 +48,7 @@ $ python repro/src/run_claim1_suite.py --config repro/configs/claim1_suite.json 
   "paper": "ry5HitnXzc",
   "claim": "EUM epsilon-approximation and matching lower-bound rate",
   "upper_bound_source": "arXiv:2601.01496v2 Corollary 1.2 and Algorithm 1",
-  "lower_bound_source": "arXiv:2501.14474v2 Theorem 5.9",
+  "lower_bound_source": "arXiv:2501.14474 Theorem 5.9",
   "upper_bound_constant_used": 6912,
   "model_count": 4,
   "eum_setting_count_per_model": 5,
@@ -182,4 +182,3 @@ $ python -m pytest -q
 ....................                                                     [100%]
 20 passed in 2.98s
 ````
-

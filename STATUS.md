@@ -1,23 +1,49 @@
-# Status
+# Status — icml26-linear-contract-sample-complexity
 
-- Paper: `ry5HitnXzc` — *The Optimal Sample Complexity of Linear Contracts*
-- Stage: REPUBLISHED 2026-07-19 at Space SHA 4a753075 with expanded suites for BOTH claims; OFFICIAL PERFECT SCORE 4/4 (judged 2026-07-19T08:48:25Z). CAMPAIGN COMPLETE for this paper.
-- Official source: no implementation found; clean-room direct evaluation of arXiv:2601.01496 definitions and Algorithm 1
-- Claims: existing two finite certificates preserved; Challenge Claim 1 strengthened locally and awaiting publication/re-evaluation
-- Evidence: Theorem 1.1 literal bound through 1,514,430 exact binomial sufficient statistics for four action counts; Algorithm 1 at the stated literal bound across 4 heterogeneous model families, 5 epsilon/delta settings, and 163,840 multinomial trials; direct Theorem 5.9 two-type/two-action reconstruction and exact Bayes testing thresholds across 16 settings; monotonicity and principal-tie checks; i.i.d. violation control; 15 tests
-- GitHub: `https://github.com/MachineLearning-Nerd/icml26-repro-ry5HitnXzc-linear-contract-sample-complexity` (public, commit `d44694f`)
-- Trackio: complete, tagged, pinned, and secret-scanned. Publication of `DineshAI/ry5HitnXzc` returned HTTP 429 because DineshAI reached the 20-Spaces/day quota (retry in about 21 hours).
-- Local C1 caveats: the main paper states constant 6912 but its proof later invokes 13824; the cited lower-bound distribution is valid for epsilon < 1/8; finite execution supports but cannot prove either universal theorem
-- Next: main agent independently reviews the C1 evidence, then publishes the scoped update and requests re-evaluation; the existing public Space has not been changed by this local run
+Last updated: 2026-08-15
 
-## 2026-07-19 expanded-suite republish
+Repository role: independent ICML 2026 reproduction and evidence audit.
 
-- C1 (EUM): expanded suite (4 models x 5 settings, 163,840 exact trials, zero
-  violations + Theorem 5.9 lower-bound reconstruction) now has an EXECUTED
-  `run_claim1_suite.py` cell on the claim-2 page.
-- C2 (uniform convergence): NEW `run_claim2_suite.py` — same 4 models x 5
-  settings at the literal 3456-bound, sup over alpha computed exactly on the
-  breakpoint set, zero violations in 163,840 trials, n=16 negative control
-  fails 4,486/8,192; executed cells + 20/20 tests on the claim-1 page.
-- Published via the HfApi.upload_folder quota workaround (create_repo 429).
-- GitHub commit 93cb0e2.
+## Current verdicts
+
+| Evidence track | Result | Boundary |
+| --- | --- | --- |
+| EUM / Corollary 1.2 | **SUPPORTED — FINITE SUITE** | 4 models × 5 settings × 8,192 multinomial trials; zero observed epsilon-regret failures and a largest 95% failure-rate upper bound of 0.00036562311837006037, below the smallest tested delta 0.01 |
+| Uniform convergence / Theorem 1.1 | **SUPPORTED — FINITE SUITE** | Exact breakpoint supremum on the same 4 models × 5 settings × 8,192 trials; zero observed failures |
+| Theorem 5.9 lower-bound reconstruction | **SUPPORTED — FINITE REDUCTION** | 16 exact two-type/two-action testing settings with wrong-region regret 2 epsilon |
+| Lemma 2.1 and proof arithmetic | **AUDITED** | Exact algebraic identity, rational checks, cover rescaling, and explicit source-constant discrepancy |
+
+These are reproduction verdicts for the committed finite evidence, not claims
+that finite computation proves the paper's universal distribution-free
+theorems.
+
+## Source and implementation status
+
+- Paper: *The Optimal Sample Complexity of Linear Contracts*
+- Author: Mikael Møller Høgsgaard
+- Paper record: [arXiv:2601.01496](https://arxiv.org/abs/2601.01496)
+- OpenReview record: [ry5HitnXzc](https://openreview.net/forum?id=ry5HitnXzc)
+- Current arXiv record: v3, revised 27 July 2026
+- Expanded run metadata: arXiv v2 source text
+- Official implementation: none located; this repository is clean-room
+- Lower-bound source: [The Pseudo-Dimension of Contracts](https://arxiv.org/abs/2501.14474), Theorem 5.9
+
+## Known caveats
+
+1. The paper statement and Algorithm 1 use 6912, while the Corollary 1.2
+   proof later invokes 13824. The finite EUM suite evaluates the stated 6912
+   algorithmic bound and records the mismatch.
+2. The lower-bound construction uses 1/2 ± 4 epsilon and is valid only for
+   epsilon < 1/8.
+3. The finite suites support selected mechanisms and constants; they do not
+   prove universal asymptotic claims.
+4. The historical Trackio logbook contains earlier single-instance pages.
+   Root-level documentation and the expanded outputs are the canonical audit.
+
+## Repository history
+
+The original repository name was
+icml26-repro-ry5HitnXzc-linear-contract-sample-complexity. It is normalized to
+icml26-linear-contract-sample-complexity. The original single branch master is
+normalized to main; the complete mapping and commit-identity policy are in
+[BRANCH_AUDIT.md](BRANCH_AUDIT.md).
